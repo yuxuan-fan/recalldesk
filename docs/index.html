@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RecallDesk — Agentic Support that remembers</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>RecallDesk</h1>
+  <p>Agentic Support that remembers across agents and sessions — one shared
+  Meko datapack, so the next agent never asks the same question twice.
+  Pick a ticket, run Agent A (Day&nbsp;1), then Agent B (Day&nbsp;2, a
+  different agent in a new session). All data is synthetic.</p>
+  <div class="badges">
+    <span class="badge">ContextCon: Remember Everything</span>
+    <span class="badge">Theme: Agentic Support</span>
+    <span class="badge">Datapack: recalldesk-support</span>
+    <span class="badge mock">MOCK transport — no network, no key, no account</span>
+  </div>
+</header>
+<main>
+  <section aria-label="Ticket queue">
+    <h2>Ticket queue</h2>
+    <div id="ticket-list"></div>
+    <p class="muted">Four synthetic tickets. Resolve one, then try its
+    Day&nbsp;2 follow-up — or run the full story for all four from the
+    command line with <code>python3 demo/run_demo.py</code>.</p>
+  </section>
+
+  <section aria-label="Demo">
+    <h2 id="selected-title">—</h2>
+    <div class="controls">
+      <button class="action" id="btn-full">▶ Run full story (A → B)</button>
+      <button class="action secondary" id="btn-a">1 · Run Agent A — resolve</button>
+      <button class="action secondary" id="btn-b">2 · Run Agent B — recall</button>
+      <button class="action warn" id="btn-cold">Show cold agent (no memory)</button>
+      <button class="action secondary" id="btn-reset">Reset</button>
+    </div>
+    <div id="chat" aria-live="polite"></div>
+    <h3>Before / after — repeated questions</h3>
+    <div class="compare-grid">
+      <div class="compare-card cold"><h4>Cold agent (no shared memory)</h4><div id="compare-cold"></div></div>
+      <div class="compare-card recall"><h4>RecallDesk (Agent B + Meko)</h4><div id="compare-recall"></div></div>
+    </div>
+  </section>
+
+  <div>
+    <section class="panel" aria-label="MCP trace">
+      <h2>MCP trace — every call, in order</h2>
+      <div id="trace"></div>
+    </section>
+    <section class="panel" aria-label="Memory inspector" style="margin-top:16px">
+      <h2>Memory inspector — <span id="datapack-count">0 memories</span></h2>
+      <div id="memory-list"></div>
+    </section>
+  </div>
+</main>
+<footer>
+  <p>Mock transport mirrors the real Meko MCP tools (<code>memory_add</code>,
+  <code>context_search</code>, <code>conversation_create</code>,
+  <code>conversation_add_message</code>) — see <code>MEKO_LIVE.md</code> for
+  the verified live wiring and free-tier quotas. The flow shown here
+  runs on the mock transport for the demo, but the same four-ticket
+  loop was verified against <strong>live Meko Cloud on
+  2026-12-11</strong> — 4/4 PASS, see
+  <code>LIVE_VERIFICATION.md</code>. Nothing on this page is itself a
+  live Meko session.</p>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
