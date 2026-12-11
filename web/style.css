@@ -1,0 +1,93 @@
+/* RecallDesk web UI — no external resources, works offline. */
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background: #0f172a;
+  color: #e2e8f0;
+  line-height: 1.5;
+}
+header {
+  padding: 20px 28px 12px;
+  border-bottom: 1px solid #1e293b;
+}
+header h1 { margin: 0 0 4px; font-size: 26px; color: #fff; }
+header p { margin: 0 0 10px; color: #94a3b8; max-width: 860px; }
+.badges { display: flex; flex-wrap: wrap; gap: 8px; }
+.badge {
+  font-size: 12px; padding: 3px 10px; border-radius: 999px;
+  background: #1e293b; color: #cbd5e1; border: 1px solid #334155;
+}
+.badge.mock { background: #422006; color: #fcd34d; border-color: #92400e; }
+main {
+  display: grid;
+  grid-template-columns: 260px 1fr 340px;
+  gap: 16px;
+  padding: 16px 28px 28px;
+  align-items: start;
+}
+@media (max-width: 1000px) { main { grid-template-columns: 1fr; } }
+section, .panel {
+  background: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 12px;
+  padding: 14px 16px;
+}
+h2 { font-size: 15px; margin: 0 0 10px; color: #fff; }
+h3 { font-size: 13px; margin: 14px 0 6px; color: #cbd5e1; }
+.muted { color: #94a3b8; font-size: 13px; }
+.ticket {
+  display: block; width: 100%; text-align: left;
+  background: #0f172a; color: #e2e8f0;
+  border: 1px solid #334155; border-radius: 10px;
+  padding: 10px 12px; margin-bottom: 8px; cursor: pointer;
+}
+.ticket.selected { border-color: #38bdf8; box-shadow: 0 0 0 1px #38bdf8; }
+.ticket-id { display: block; font-size: 12px; color: #38bdf8; font-weight: 600; }
+.ticket-customer { display: block; font-weight: 600; margin: 2px 0; }
+.ticket-summary { display: block; font-size: 13px; color: #94a3b8; }
+.ticket-status { display: block; font-size: 12px; margin-top: 6px; }
+.ticket-status.done { color: #4ade80; }
+.ticket-status.open { color: #facc15; }
+.controls { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 14px; }
+button.action {
+  padding: 9px 14px; border-radius: 999px; border: 1px solid #38bdf8;
+  background: #0c4a6e; color: #fff; cursor: pointer; font-size: 14px;
+}
+button.action.secondary { background: transparent; color: #bae6fd; }
+button.action.warn { border-color: #f59e0b; background: transparent; color: #fcd34d; }
+button.action:hover { filter: brightness(1.15); }
+#chat {
+  max-height: 420px; overflow-y: auto;
+  background: #0f172a; border: 1px solid #334155;
+  border-radius: 10px; padding: 12px;
+}
+.msg { padding: 10px 12px; border-radius: 10px; margin-bottom: 10px; font-size: 14px; }
+.msg .who { display: block; font-size: 11px; letter-spacing: .04em; text-transform: uppercase; color: #94a3b8; margin-bottom: 4px; }
+.msg.customer { background: #312e81; }
+.msg.agent { background: #14532d; }
+.msg.cold { background: #7f1d1d; }
+.provenance {
+  display: block; margin-top: 8px; font-size: 12px;
+  color: #86efac; border-top: 1px dashed #166534; padding-top: 6px;
+}
+.trace-step {
+  background: #0f172a; border: 1px solid #334155;
+  border-radius: 8px; padding: 8px 10px; margin-bottom: 8px; font-size: 13px;
+}
+.trace-step code { color: #38bdf8; font-weight: 600; }
+.trace-args, .trace-result { display: block; color: #94a3b8; font-size: 12px; }
+.memory {
+  background: #0f172a; border: 1px solid #334155;
+  border-radius: 8px; padding: 8px 10px; margin-bottom: 8px; font-size: 13px;
+}
+.memory code { color: #4ade80; }
+.memory-text { display: block; margin: 4px 0; }
+.memory-meta { display: block; color: #94a3b8; font-size: 12px; }
+.compare-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.compare-card { background: #0f172a; border: 1px solid #334155; border-radius: 10px; padding: 10px 12px; font-size: 13px; }
+.compare-card h4 { margin: 0 0 6px; font-size: 13px; }
+.compare-card.cold h4 { color: #fca5a5; }
+.compare-card.recall h4 { color: #86efac; }
+footer { padding: 0 28px 24px; color: #64748b; font-size: 12px; }
+footer code { color: #94a3b8; }
