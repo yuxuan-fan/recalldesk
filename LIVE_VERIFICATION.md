@@ -63,6 +63,34 @@ has **not** run yet. Next step: update the live client to the
 current API, then run `demo/run_demo.py` with the live
 transport and record the result here.
 
+## Demo video — recorded 2026-12-11
+
+`demo/recalldesk-demo.mp4` — **2:29, 1920×992, H.264 + AAC**,
+14 MB. Voiceover is TTS (single voice, Helio), scripted from
+`demo/VIDEO_SCRIPT.md`. Shots: web-UI flow in a real browser
+(T-1042 Agent A → Agent B + cold-agent comparison, then
+T-1057/T-1061/T-1068 full stories, ending on 4 memories),
+live-proof terminal shot, end card with the repo URL.
+
+For the video the datapack was cleared first, then the live
+demo was re-run once (2026-12-11, `demo/raw/live-demo-run.log`):
+**4/4 PASS in 17.09 s**, scores T-1042 **0.658**, T-1057
+**0.345**, T-1061 **0.683**, T-1068 **0.618**, all
+`match_quality` mid. The 4 auto-extracted paraphrase rows
+reappeared after this run and were deleted again; final
+datapack state re-checked: exactly the 4 demo memories, no
+paraphrase rows. The terminal shot shows verbatim key lines
+from that real run (full output in
+`demo/raw/live-demo-run.log`); the web-UI shots are a mock
+visualisation of the flow, as the video and its end card state.
+Raw captures and voiceover tracks are in `demo/raw/`.
+Not uploaded to YouTube, not submitted.
+
+Side fix made while recording: `web/index.html` footer
+previously said "Live Meko has not been called from this repo"
+— now stale, corrected to state the loop was verified live on
+2026-12-11. Local change, not pushed yet.
+
 ## Full live demo — PASS 4/4, 2026-12-11
 
 Client updated to the current API (see "What changed in the
