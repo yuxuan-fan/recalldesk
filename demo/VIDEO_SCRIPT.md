@@ -1,11 +1,20 @@
 # RecallDesk — demo video script (< 5 minutes)
 
 Format: screen recording + voiceover only. **No on-camera appearance.**
-Target length: **4:30**. Record the web UI at `web/index.html` (mock
-transport) for the visual story; the narration states once, at the
-start, that the recording runs on the local mock and that the same
-calls go to live Meko with a key (see `MEKO_LIVE.md`) — do not
-present mock results as live Meko results.
+Target length: **4:30**.
+
+Honesty rule, updated 2026-12-11 after live verification: the web-UI
+shots are a visualisation of the flow (the in-page UI runs on the
+mock transport), but the loop itself was verified against **live
+Meko Cloud on 2026-12-11** — `MEKO_TRANSPORT=live python3
+demo/run_demo.py`, **4/4 tickets PASS**, Agent B recalled each
+ticket with one `context_search`, 0 repeat questions. Per-ticket
+top-hit scores: T-1042 **0.658**, T-1057 **0.346**, T-1061
+**0.683**, T-1068 **0.618** (all `match_quality` mid — honest
+numbers, see `LIVE_VERIFICATION.md`). The video shows the live
+terminal run on screen as proof (shot 3:50–4:30) and the narration
+states the live numbers. Never claim the web-UI visuals themselves
+are a live Meko session.
 
 Rehearse the clicks in order before recording. Keep the cursor slow
 and deliberate; pause half a second on each trace step so the text
@@ -64,25 +73,36 @@ the memory inspector showing four memories, one per ticket.
 > never leaks into Sam's router answer. Four tickets, four memories,
 > zero repeated questions."
 
-### 3:50–4:30 — How it works + close (40s)
-**Screen:** memory inspector + trace visible. Overlay the repo URL
-and setup command on screen for the last 10 seconds.
+### 3:50–4:30 — Live proof + close (40s)
+**Screen:** cut to a terminal running the live demo against Meko
+Cloud (record this shot for real, do not fake the output):
+`MEKO_TRANSPORT=live python3 demo/run_demo.py` — show the
+`4/4 cases PASS` line and the per-ticket scores on screen for
+at least 5 seconds. Then overlay the repo URL and setup command
+for the last 10 seconds.
 **Voiceover:**
-> "Underneath, it is one Meko datapack behind a single MCP
-> endpoint. Agents call `memory_add` to store what they learn and
-> `context_search` to recall it — the same calls work against live
-> Meko Cloud with an API key. One datapack, every agent, no one
-> starts from zero. RecallDesk — code and setup instructions are
-> in the repo linked below."
+> "And this is not just a mock-up. The same four tickets ran
+> against live Meko Cloud: four out of four passed, every
+> follow-up recalled with a single search, zero repeated
+> questions. Scores were 0.66, 0.35, 0.68 and 0.62 — solid
+> mid-range matches, not inflated. One datapack, every agent,
+> no one starts from zero. RecallDesk — code and setup
+> instructions are in the repo linked below."
 
 ## Recording checklist
 
 - [ ] Web UI open at `web/index.html`, datapack empty (press Reset first).
+- [ ] Live-proof shot: run `MEKO_TRANSPORT=live python3 demo/run_demo.py`
+      in a terminal and capture the real `4/4 cases PASS` output.
+      Do NOT re-run the live demo without clearing the datapack first
+      (`memory_add` is not deduped — a re-run would duplicate memories).
 - [ ] Screen 1920×1080, browser zoom 100%, no other windows/notifications.
 - [ ] Record in one take per section; cut between sections, not mid-click.
 - [ ] Voiceover recorded separately in a quiet room; no camera, no face.
 - [ ] Final export < 5 minutes; check the file plays back with audio.
 - [ ] On-screen text at the end: repo URL + `python3 demo/run_demo.py`.
-- [ ] Do NOT claim the recording shows live Meko: the first 10 seconds
-      of narration + the video description must say it runs on the
-      local mock and the same MCP calls target live Meko (MEKO_LIVE.md).
+- [ ] Narration + video description must say: web-UI shots visualise
+      the flow; the loop was verified live on Meko Cloud on
+      2026-12-11 (4/4 PASS, scores 0.658 / 0.346 / 0.683 / 0.618,
+      match_quality mid). Do NOT claim the web-UI visuals are a
+      live Meko session, and do NOT claim high match quality.

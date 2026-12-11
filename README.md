@@ -160,9 +160,13 @@ not use it and does not claim it.
 ## Demo video
 
 Script + shot list + voiceover: `demo/VIDEO_SCRIPT.md` (4:30,
-screen recording + voiceover, no on-camera). The recording runs
-on the mock transport; the script says so on screen and in the
-narration — mock results are never presented as live Meko results.
+screen recording + voiceover, no on-camera). The web-UI shots
+visualise the flow on the mock transport; the loop itself was
+verified live on Meko Cloud on 2026-12-11 (`MEKO_TRANSPORT=live
+python3 demo/run_demo.py`, 4/4 PASS, scores 0.658 / 0.346 /
+0.683 / 0.618, all `match_quality` mid) and the script shows that
+live terminal run on screen as proof — see `LIVE_VERIFICATION.md`.
+Mock visuals are never presented as a live Meko session.
 
 ## Competition facts (official page, as verified 2026-12-11)
 
